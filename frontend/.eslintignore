@@ -1,0 +1,15 @@
+node_modules/
+build/
+dist/
+coverage/
+*.min.js
+*.min.css
+.DS_Store
+.env*
+!.env.example
+.nyc_output
+.docusaurus
+.out
+.next
+.svelte-kit
+.vercel

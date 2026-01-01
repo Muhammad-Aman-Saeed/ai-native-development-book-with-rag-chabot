@@ -1,0 +1,28 @@
+.theme-toggle-container {
+  display: flex;
+  align-items: center;
+}
+
+.theme-toggle-button {
+  background: var(--ifm-background-surface-color);
+  border: 1px solid var(--ifm-color-emphasis-300);
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  color: var(--ifm-font-color-base);
+}
+
+.theme-toggle-button:hover {
+  background: var(--ifm-color-emphasis-200);
+  transform: scale(1.05);
+}
+
+.theme-toggle-button:focus {
+  outline: 2px solid var(--robotic-secondary);
+  outline-offset: 2px;
+}

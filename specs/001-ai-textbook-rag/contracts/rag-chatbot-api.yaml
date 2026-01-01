@@ -1,0 +1,171 @@
+# API Contract: RAG Chatbot Service for AI-native Textbook
+
+## Overview
+This document defines the API contract for the Retrieval-Augmented Generation (RAG) chatbot service integrated into the AI-native textbook on Physical AI & Humanoid Robotics.
+
+## Base URL
+`http://localhost:8000/api/v1` (development)
+`https://[deployment-url]/api/v1` (production)
+
+## Authentication
+All API endpoints require an API key in the header:
+```
+Authorization: Bearer {API_KEY}
+```
+
+## Endpoints
+
+### 1. Query Textbook Content
+**Endpoint**: `POST /chat/query`
+
+**Description**: Submit a query to the RAG chatbot to get answers based on textbook content.
+
+**Request**:
+```json
+{
+  "query": "string (required) - The user's question",
+  "session_id": "string (optional) - Session identifier to maintain conversation context",
+  "selected_text": "string (optional) - Text selected by the user on the page",
+  "source_page": "string (optional) - URL of the page where query was made"
+}
+```
+
+**Response**:
+```json
+{
+  "response_id": "string - Unique identifier for the response",
+  "query_id": "string - Reference to the original query",
+  "answer": "string - The chatbot's answer to the query",
+  "sources": [
+    {
+      "content_id": "string - ID of the content chunk used",
+      "title": "string - Title of the source content",
+      "url": "string - URL to the source content",
+      "similarity_score": "number - Relevance score (0-1)"
+    }
+  ],
+  "confidence": "number - Confidence level of the response (0-1)",
+  "timestamp": "string - ISO 8601 timestamp"
+}
+```
+
+**Status Codes**:
+- `200`: Success
+- `400`: Bad request (invalid input)
+- `401`: Unauthorized (invalid API key)
+- `500`: Internal server error
+
+### 2. Index Textbook Content
+**Endpoint**: `POST /content/index`
+
+**Description**: Index textbook content for RAG functionality. This endpoint is typically called during the build process.
+
+**Request**:
+```json
+{
+  "content_id": "string (required) - Unique identifier for the content",
+  "title": "string (required) - Title of the content",
+  "module": "string (required) - Module number/name",
+  "chapter": "string (required) - Chapter number/name",
+  "content": "string (required) - The actual content text",
+  "source_path": "string (required) - File path of the source",
+  "metadata": "object (optional) - Additional metadata"
+}
+```
+
+**Response**:
+```json
+{
+  "status": "string - Operation status",
+  "indexed_chunks": "number - Number of content chunks created and indexed",
+  "content_id": "string - ID of the indexed content",
+  "timestamp": "string - ISO 8601 timestamp"
+}
+```
+
+**Status Codes**:
+- `200`: Success
+- `400`: Bad request (invalid input)
+- `401`: Unauthorized (invalid API key)
+- `500`: Internal server error
+
+### 3. Health Check
+**Endpoint**: `GET /health`
+
+**Description**: Check the health status of the RAG service.
+
+**Response**:
+```json
+{
+  "status": "string - Health status (healthy, degraded, unavailable)",
+  "timestamp": "string - ISO 8601 timestamp",
+  "version": "string - Service version",
+  "dependencies": {
+    "vector_db": "string - Status of vector database connection",
+    "metadata_db": "string - Status of metadata database connection"
+  }
+}
+```
+
+**Status Codes**:
+- `200`: Healthy
+- `503`: Service unavailable
+
+### 4. Get Content Summary
+**Endpoint**: `GET /content/summary`
+
+**Description**: Get a summary of indexed content.
+
+**Response**:
+```json
+{
+  "total_modules": "number - Total number of modules indexed",
+  "total_chunks": "number - Total number of content chunks indexed",
+  "last_indexed": "string - ISO 8601 timestamp of last indexing",
+  "modules": [
+    {
+      "id": "string - Module ID",
+      "name": "string - Module name",
+      "chapters_count": "number - Number of chapters in the module",
+      "chunks_count": "number - Number of chunks in the module"
+    }
+  ]
+}
+```
+
+**Status Codes**:
+- `200`: Success
+- `401`: Unauthorized (invalid API key)
+- `500`: Internal server error
+
+## Error Response Format
+All error responses follow this format:
+```json
+{
+  "error": {
+    "code": "string - Error code",
+    "message": "string - Human-readable error message",
+    "details": "object - Additional error details (optional)"
+  }
+}
+```
+
+## Data Types
+- `string`: UTF-8 encoded text
+- `number`: Numeric value (integer or float)
+- `boolean`: true or false
+- `object`: JSON object
+- `array`: JSON array
+
+## Versioning
+The API uses URI versioning (e.g., `/api/v1`). Breaking changes will increment the major version number.
+
+## Rate Limiting
+All endpoints are subject to rate limiting:
+- 100 requests per minute per API key
+- 1000 requests per minute per IP (unauthenticated)
+
+## Security
+- All API keys must be sent via HTTPS
+- API keys should be stored securely and never exposed in client-side code
+- Requests without proper authentication will be rejected

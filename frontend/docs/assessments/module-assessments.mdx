@@ -1,0 +1,148 @@
+---
+sidebar_position: 2
+title: Module Assessments
+---
+
+# Module Assessments: Physical AI & Humanoid Robotics
+
+## Module 1 Assessment: The Robotic Nervous System (ROS 2)
+
+### Learning Objectives
+- Understand the architecture and components of ROS 2
+- Create and manage ROS 2 packages and nodes
+- Implement communication patterns (topics, services, actions)
+- Configure Quality of Service (QoS) settings appropriately
+
+### Assessment Tasks
+
+#### Task 1: Package Creation (25 points)
+Create a ROS 2 package called `robot_controller` with the following components:
+- A publisher node that publishes robot status messages
+- A subscriber node that receives and logs sensor data
+- Proper package structure with dependencies
+
+#### Task 2: Communication Implementation (30 points)
+Implement a service server that accepts a robot movement command and returns the expected time to destination, and a client that calls this service with different commands.
+
+#### Task 3: Action Implementation (25 points)
+Create an action server for robot navigation that includes goal, feedback, and result components, and a client that sends navigation goals.
+
+#### Task 4: QoS Configuration (20 points)
+Configure appropriate QoS settings for different communication scenarios and explain your choices.
+
+### Grading Rubric
+- **Excellent (90-100%)**: All components work correctly with appropriate error handling and documentation
+- **Proficient (80-89%)**: All components work with minor issues in implementation
+- **Developing (70-79%)**: Most components work but with some errors or missing features
+- **Beginning (60-69%)**: Basic functionality works but with significant issues
+
+---
+
+## Module 2 Assessment: The Digital Twin (Gazebo & Unity)
+
+### Learning Objectives
+- Create and customize simulation environments
+- Integrate robot models into simulation
+- Simulate various sensors and their data
+- Connect simulation to ROS 2 systems
+
+### Assessment Tasks
+
+#### Task 1: Gazebo World Creation (30 points)
+Design and implement a complex Gazebo world with multiple objects, lighting, and terrain features.
+
+#### Task 2: Robot Integration (35 points)
+Integrate a robot model with appropriate URDF/SDF, joints, and transmissions into your Gazebo world.
+
+#### Task 3: Sensor Simulation (25 points)
+Add and configure multiple sensor types (camera, LiDAR, IMU) to your robot model and verify their output.
+
+#### Task 4: ROS 2 Connection (10 points)
+Connect your simulated robot to ROS 2 systems and verify communication.
+
+### Grading Rubric
+- **Excellent (90-100%)**: Simulation environment is complex and realistic, all sensors function correctly
+- **Proficient (80-89%)**: Simulation works well with minor issues
+- **Developing (70-79%)**: Basic simulation works but with some problems
+- **Beginning (60-69%)**: Simple simulation with significant issues
+
+---
+
+## Module 3 Assessment: The AI-Robot Brain (NVIDIA Isaac™)
+
+### Learning Objectives
+- Implement perception systems for robot awareness
+- Develop planning algorithms for robot behavior
+- Integrate AI models with robot control
+- Optimize AI systems for robotic applications
+
+### Assessment Tasks
+
+#### Task 1: Perception System (30 points)
+Implement a computer vision system that detects and classifies objects in a simulated environment.
+
+#### Task 2: Path Planning (30 points)
+Develop a path planning algorithm that navigates a robot through a complex environment with obstacles.
+
+#### Task 3: AI Model Integration (25 points)
+Integrate a pre-trained AI model into the robot system for a specific task (e.g., object recognition, grasping).
+
+#### Task 4: Performance Optimization (15 points)
+Optimize the AI system for real-time performance on the target hardware.
+
+### Grading Rubric
+- **Excellent (90-100%)**: AI systems perform exceptionally well with efficient implementation
+- **Proficient (80-89%)**: AI systems work well with good performance
+- **Developing (70-79%)**: AI systems function but with performance issues
+- **Beginning (60-69%)**: Basic AI functionality with significant issues
+
+---
+
+## Module 4 Assessment: Vision-Language-Action (VLA) + Capstone
+
+### Learning Objectives
+- Integrate vision, language, and action systems
+- Develop multimodal perception capabilities
+- Implement end-to-end task execution
+- Demonstrate comprehensive understanding of all course concepts
+
+### Assessment Tasks
+
+#### Task 1: Vision-Language Integration (25 points)
+Create a system that can understand and respond to natural language commands about visual information.
+
+#### Task 2: Action Planning (25 points)
+Implement a system that can plan and execute complex multi-step tasks based on high-level commands.
+
+#### Task 3: VLA Integration (30 points)
+Integrate vision, language, and action components into a cohesive system that can complete complex tasks.
+
+#### Task 4: Capstone Project (20 points)
+Complete a comprehensive project that demonstrates all course concepts in a realistic scenario.
+
+### Grading Rubric
+- **Excellent (90-100%)**: VLA system is sophisticated, robust, and demonstrates exceptional integration
+- **Proficient (80-89%)**: VLA system works well with good integration of components
+- **Developing (70-79%)**: VLA system has basic functionality but with integration issues
+- **Beginning (60-69%)**: Individual components work but integration is poor
+
+---
+
+## General Assessment Guidelines
+
+### Submission Requirements
+- All code must be properly documented
+- Include a README file with setup and execution instructions
+- Provide a brief report explaining your approach and any challenges faced
+- Include screenshots or videos demonstrating functionality
+
+### Academic Integrity
+- All work must be your own
+- Cite any external resources used
+- Collaboration is allowed for conceptual understanding but not for code sharing
+- Plagiarism will result in a zero grade for the assignment
+
+### Late Submission Policy
+- Late submissions will be penalized 5% per day
+- Maximum of 7 days late with penalty
+- Contact instructor if you have extenuating circumstances

@@ -1,0 +1,769 @@
+/* stylelint-disable docusaurus/copyright-header */
+/**
+ * Any CSS included here will be global. The classic template
+ * bundles Infima by default. Infima is a CSS framework designed to
+ * work well for content-centric websites.
+ */
+
+/* You can override the default Infima variables here. */
+:root {
+  /* Robotic/AI theme colors */
+  --ifm-color-primary: #0077ff;
+  --ifm-color-primary-dark: #0066cc;
+  --ifm-color-primary-darker: #0055aa;
+  --ifm-color-primary-darkest: #004488;
+  --ifm-color-primary-light: #3399ff;
+  --ifm-color-primary-lighter: #66b2ff;
+  --ifm-color-primary-lightest: #99ccff;
+
+  /* Secondary colors */
+  --ifm-color-secondary: #00d4ff;
+  --ifm-color-secondary-dark: #00b3d9;
+  --ifm-color-secondary-darker: #0099bb;
+  --ifm-color-secondary-darkest: #007a99;
+  --ifm-color-secondary-light: #33ddff;
+  --ifm-color-secondary-lighter: #66e6ff;
+  --ifm-color-secondary-lightest: #99eeff;
+
+  /* Backgrounds */
+  --ifm-color-emphasis-0: #000;
+  --ifm-color-emphasis-100: #1a1a1a;
+  --ifm-color-emphasis-200: #333;
+  --ifm-color-emphasis-300: #4d4d4d;
+  --ifm-color-emphasis-400: #666;
+  --ifm-color-emphasis-500: #808080;
+  --ifm-color-emphasis-600: #999;
+  --ifm-color-emphasis-700: #b3b3b3;
+  --ifm-color-emphasis-800: #ccc;
+  --ifm-color-emphasis-900: #e6e6e6;
+  --ifm-color-emphasis-1000: #fff;
+
+  /* Custom robotic theme variables */
+  --robotic-primary: #0077ff;
+  --robotic-secondary: #00d4ff;
+  --robotic-accent: #00ffcc;
+  --robotic-dark: #1a1a2e;
+  --robotic-darker: #16213e;
+  --robotic-text: #e6e6e6;
+  --robotic-text-secondary: #b3b3b3;
+
+  /* Spacing */
+  --ifm-spacing-horizontal: 1.5rem;
+  --ifm-spacing-vertical: 1.5rem;
+
+  /* Border radius */
+  --ifm-global-radius: 8px;
+  --ifm-code-border-radius: 6px;
+
+  /* Font sizes */
+  --ifm-h1-font-size: 3rem;
+  --ifm-h2-font-size: 2.5rem;
+  --ifm-h3-font-size: 2rem;
+
+  /* Shadows */
+  --ifm-global-shadow: 0 4px 14px 0 rgba(0, 119, 255, 0.15);
+  --ifm-global-shadow-top: 0 -4px 14px 0 rgba(0, 119, 255, 0.15);
+  --ifm-global-shadow-bottom: 0 4px 14px 0 rgba(0, 119, 255, 0.15);
+
+  /* Enhanced typography */
+  --ifm-font-family-base: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --ifm-h1-font-size: 3rem;
+  --ifm-h2-font-size: 2.5rem;
+  --ifm-h3-font-size: 2rem;
+  --ifm-h4-font-size: 1.5rem;
+  --ifm-font-size-base: 18px;
+  --ifm-line-height-base: 1.7;
+}
+
+html[data-theme='dark'] {
+  --ifm-color-primary: #00aaff;
+  --ifm-color-primary-dark: #0099ff;
+  --ifm-color-primary-darker: #0088e0;
+  --ifm-color-primary-darkest: #0077cc;
+  --ifm-color-primary-light: #33bbff;
+  --ifm-color-primary-lighter: #66ccff;
+  --ifm-color-primary-lightest: #99ddff;
+
+  /* Dark mode specific variables */
+  --ifm-background-color: #0f0f1a;
+  --ifm-background-surface-color: #1a1a2e;
+  --ifm-font-color-base: #e6e6e6;
+  --ifm-font-color-base-inverse: #1a1a2e;
+  --ifm-code-background: #1e1e2e;
+  --ifm-code-color: #f8f8f2;
+  --ifm-toc-border-color: #333;
+  --ifm-card-background-color: #16213e;
+  --ifm-card-border-color: #253250;
+  --ifm-card-hover-shadow: 0 4px 14px 0 rgba(0, 170, 255, 0.2);
+
+  /* Custom dark mode variables */
+  --robotic-primary: #00aaff;
+  --robotic-secondary: #00d4ff;
+  --robotic-accent: #00ffcc;
+  --robotic-dark: #0f0f1a;
+  --robotic-darker: #16213e;
+  --robotic-text: #e6e6e6;
+  --robotic-text-secondary: #b3b3b3;
+}
+
+/* Enhanced typography and content styling */
+.docusaurus-markdown-content {
+  font-size: 1.1rem;
+  line-height: 1.8;
+}
+
+.docusaurus-markdown-content h1,
+.docusaurus-markdown-content h2,
+.docusaurus-markdown-content h3,
+.docusaurus-markdown-content h4,
+.docusaurus-markdown-content h5,
+.docusaurus-markdown-content h6 {
+  font-weight: 600;
+  margin-top: 2rem;
+  margin-bottom: 1rem;
+  color: var(--ifm-font-color-base);
+}
+
+.docusaurus-markdown-content h1 {
+  font-size: 2.5rem;
+  border-bottom: 2px solid var(--robotic-primary);
+  padding-bottom: 0.5rem;
+}
+
+.docusaurus-markdown-content h2 {
+  font-size: 2rem;
+  border-bottom: 1px solid var(--ifm-color-emphasis-300);
+  padding-bottom: 0.3rem;
+}
+
+.docusaurus-markdown-content h3 {
+  font-size: 1.6rem;
+}
+
+.docusaurus-markdown-content p {
+  margin-bottom: 1.2rem;
+}
+
+.docusaurus-markdown-content a {
+  color: var(--robotic-secondary);
+  text-decoration: none;
+  border-bottom: 1px dotted currentColor;
+  transition: all 0.3s ease;
+}
+
+.docusaurus-markdown-content a:hover {
+  color: var(--robotic-primary);
+  border-bottom-style: solid;
+  text-decoration: none;
+}
+
+.docusaurus-markdown-content code {
+  background-color: rgba(0, 119, 255, 0.1);
+  color: var(--robotic-secondary);
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 0.9em;
+}
+
+.docusaurus-markdown-content pre code {
+  background: none;
+  padding: 0;
+  border-radius: 0;
+  font-size: 0.9rem;
+}
+
+.docusaurus-markdown-content blockquote {
+  border-left: 4px solid var(--robotic-primary);
+  background-color: rgba(0, 119, 255, 0.05);
+  padding: 1rem 1.5rem;
+  margin: 1.5rem 0;
+  border-radius: 0 8px 8px 0;
+  font-style: italic;
+}
+
+.docusaurus-markdown-content ul,
+.docusaurus-markdown-content ol {
+  padding-left: 2rem;
+  margin-bottom: 1.5rem;
+}
+
+.docusaurus-markdown-content li {
+  margin-bottom: 0.5rem;
+}
+
+.docusaurus-markdown-content strong {
+  color: var(--robotic-secondary);
+}
+
+/* Home page specific styles - hide table of contents */
+html.body-class-name-index .col--3.table-of-contents,
+div[class*="docItemContainer_"] main article ~ div[class*="tableOfContents_"] {
+  display: none !important;
+}
+
+/* Ensure consistent styling across all pages */
+article {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* Specific styling for home page */
+.container:has(> .hero) + .container article {
+  max-width: 100%;
+}
+
+/* Hide table of contents on home page specifically */
+body[class*="index"] .table-of-contents,
+body[class*="index"] [class*="tableOfContents"] {
+  display: none !important;
+}
+
+/* Ensure proper spacing on documentation pages where TOC is shown */
+.doc-page .table-of-contents {
+  display: block;
+}
+
+/* Specific styling for documentation pages */
+.doc-page {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: 1.5rem;
+}
+
+/* Override for home page layout */
+html.body-class-name-index {
+  display: block;
+}
+
+/* Docusaurus Link component styling */
+a {
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: none;
+}
+
+/* Button styling for both themes */
+.button {
+  border-radius: 8px;
+  padding: 0.6rem 1.2rem;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+  display: inline-block;
+}
+
+.button--primary {
+  background-color: var(--ifm-color-primary);
+  color: var(--ifm-background-color);
+}
+
+.button--primary:hover {
+  background-color: var(--ifm-color-primary-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 119, 255, 0.3);
+  color: var(--ifm-background-color);
+  text-decoration: none;
+}
+
+.button--lg {
+  padding: 0.75rem 1.5rem;
+  font-size: 1.1rem;
+}
+
+/* Card styling for both themes */
+.card {
+  border: 1px solid var(--ifm-color-emphasis-200);
+  background-color: var(--ifm-card-background-color);
+  color: var(--ifm-font-color-base);
+  transition: all 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px 0 rgba(0, 119, 255, 0.15);
+  border-color: var(--ifm-color-primary);
+  text-decoration: none;
+}
+
+/* Feature card styling */
+.feature-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 1.5rem;
+  text-align: center;
+  transition: transform 0.3s ease;
+  background: var(--ifm-card-background-color);
+  border: 1px solid var(--ifm-color-emphasis-200);
+  border-radius: var(--ifm-global-radius);
+  box-shadow: var(--ifm-global-shadow);
+}
+
+.feature-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 10px 25px 0 rgba(0, 119, 255, 0.2);
+  border-color: var(--ifm-color-primary);
+}
+
+.feature-card-icon {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+  color: var(--ifm-color-primary);
+}
+
+.feature-card-title {
+  font-size: 1.4rem;
+  margin-bottom: 1rem;
+  color: var(--ifm-heading-color);
+}
+
+.feature-card-description {
+  flex-grow: 1;
+  color: var(--ifm-color-emphasis-600);
+}
+
+/* Custom robotic styling */
+.hero {
+  background: linear-gradient(135deg, var(--ifm-color-emphasis-900) 0%, var(--ifm-color-emphasis-1000) 100%);
+  position: relative;
+  overflow: hidden;
+  padding: 4rem 0;
+  border-radius: 12px;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background:
+    radial-gradient(circle at 10% 20%, rgba(0, 119, 255, 0.1) 0%, transparent 20%),
+    radial-gradient(circle at 90% 80%, rgba(0, 212, 255, 0.1) 0%, transparent 20%);
+  pointer-events: none;
+}
+
+/* Hero title and subtitle styling */
+.hero__title {
+  color: var(--ifm-color-primary);
+  font-weight: 600;
+  margin-bottom: 1rem;
+}
+
+.hero__subtitle {
+  color: var(--ifm-color-emphasis-100);
+  font-size: 1.3rem;
+  line-height: 1.6;
+}
+
+.container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+/* Enhanced card styling for robotic aesthetic */
+.card {
+  border: 1px solid var(--ifm-color-emphasis-300);
+  border-radius: var(--ifm-global-radius);
+  box-shadow: var(--ifm-global-shadow);
+  transition: all 0.3s ease;
+  background-color: var(--ifm-background-surface-color);
+  overflow: hidden;
+  position: relative;
+}
+
+.card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--robotic-primary), var(--robotic-secondary));
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px 0 rgba(0, 119, 255, 0.2);
+  border-color: var(--robotic-secondary);
+}
+
+/* Button styling */
+.button {
+  border-radius: 30px;
+  padding: 10px 24px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  border: none;
+  cursor: pointer;
+}
+
+.button--primary {
+  background: linear-gradient(135deg, var(--robotic-primary) 0%, var(--robotic-secondary) 100%);
+  border-color: var(--robotic-primary);
+  color: white;
+}
+
+.button--primary:hover {
+  background: linear-gradient(135deg, var(--robotic-secondary) 0%, var(--robotic-primary) 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px 0 rgba(0, 119, 255, 0.4);
+  color: white;
+}
+
+.button--secondary {
+  background: transparent;
+  border: 2px solid var(--robotic-primary);
+  color: var(--robotic-primary);
+}
+
+.button--secondary:hover {
+  background: var(--robotic-primary);
+  color: white;
+}
+
+/* Code block styling */
+.codeBlockContainer_node_modules-\@docusaurus-theme-classic-lib-theme-CodeBlock-Container-styles-module {
+  border-radius: var(--ifm-code-border-radius);
+  overflow: hidden;
+  margin: 1.5rem 0;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.1);
+}
+
+/* Navigation styling */
+.navbar {
+  background-color: rgba(26, 26, 46, 0.95);
+  box-shadow: var(--ifm-global-shadow-bottom);
+  border-bottom: 1px solid var(--ifm-toc-border-color);
+  backdrop-filter: blur(10px);
+  padding: 0.8rem 1.5rem;
+}
+
+.navbar__inner {
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.navbar__item, .navbar__link {
+  color: var(--ifm-font-color-base);
+  font-weight: 500;
+  font-size: 1.05rem;
+}
+
+.navbar__link:hover, .navbar__link:focus {
+  color: var(--robotic-secondary);
+}
+
+.navbar__title {
+  font-weight: 700;
+  color: var(--robotic-secondary);
+}
+
+/* Sidebar styling */
+.menu {
+  padding: 1rem;
+}
+
+.menu__list-item-collapsible .menu__link--sublist-caret::after,
+.menu__list-item-collapsible .menu__link--sublist-caret:hover::after {
+  background: var(--robotic-secondary);
+}
+
+.menu__link {
+  border-radius: 6px;
+  margin: 3px 0;
+  padding: 8px 12px;
+  transition: all 0.2s ease;
+}
+
+.menu__link:hover {
+  background-color: rgba(0, 119, 255, 0.1);
+  color: var(--robotic-secondary);
+}
+
+.menu__link--active {
+  background-color: rgba(0, 119, 255, 0.15);
+  color: var(--robotic-primary);
+  font-weight: 600;
+}
+
+/* Footer styling */
+.footer {
+  background: linear-gradient(135deg, var(--robotic-darker) 0%, var(--robotic-dark) 100%);
+  color: var(--robotic-text-secondary);
+  padding: 3rem 0 2rem;
+  margin-top: 4rem;
+}
+
+.footer__title {
+  color: var(--robotic-secondary);
+  font-size: 1.2rem;
+  margin-bottom: 1.5rem;
+  position: relative;
+  padding-bottom: 0.5rem;
+}
+
+.footer__title::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 50px;
+  height: 2px;
+  background: var(--robotic-primary);
+}
+
+.footer__link-item {
+  color: var(--robotic-text-secondary);
+  transition: color 0.3s ease;
+  padding: 4px 0;
+}
+
+.footer__link-item:hover {
+  color: var(--robotic-secondary);
+}
+
+.footer__copyright {
+  margin-top: 2rem;
+  color: var(--robotic-text-secondary);
+  font-size: 0.9rem;
+  opacity: 0.8;
+}
+
+/* Custom elements for robotics theme */
+.robotic-accent {
+  color: var(--robotic-secondary);
+}
+
+.robotic-border {
+  border: 1px solid var(--robotic-secondary);
+}
+
+.robotic-glow {
+  box-shadow: 0 0 15px rgba(0, 212, 255, 0.3);
+}
+
+.robotic-gradient {
+  background: linear-gradient(135deg, var(--robotic-primary) 0%, var(--robotic-secondary) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Animation for interactive elements */
+@keyframes robotic-pulse {
+  0% { box-shadow: 0 0 0 0 rgba(0, 212, 255, 0.4); }
+  70% { box-shadow: 0 0 0 10px rgba(0, 212, 255, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(0, 212, 255, 0); }
+}
+
+.robotic-pulse {
+  animation: robotic-pulse 2s infinite;
+}
+
+/* Enhanced table styling */
+.docusaurus-markdown-content table {
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
+  margin: 1.5rem 0;
+}
+
+.docusaurus-markdown-content table th {
+  background-color: var(--robotic-darker);
+  color: white;
+  font-weight: 600;
+  padding: 12px 15px;
+}
+
+.docusaurus-markdown-content table td {
+  padding: 10px 15px;
+  border-bottom: 1px solid var(--ifm-color-emphasis-200);
+}
+
+.docusaurus-markdown-content table tr:last-child td {
+  border-bottom: none;
+}
+
+.docusaurus-markdown-content table tr:hover {
+  background-color: rgba(0, 119, 255, 0.05);
+}
+
+/* Responsive adjustments */
+@media (max-width: 996px) {
+  .hero {
+    padding: 2rem 1rem;
+  }
+
+  .hero__title {
+    font-size: 2rem;
+  }
+
+  .hero__subtitle {
+    font-size: 1.2rem;
+  }
+
+  .container {
+    padding: 0 1rem;
+  }
+
+  .docusaurus-markdown-content h1 {
+    font-size: 2rem;
+  }
+
+  .docusaurus-markdown-content h2 {
+    font-size: 1.6rem;
+  }
+}
+
+/* Accessibility improvements */
+.skip-to-content {
+  position: absolute;
+  top: -40px;
+  left: 6px;
+  background: var(--ifm-color-primary);
+  color: white;
+  padding: 8px;
+  text-decoration: none;
+  border-radius: 4px;
+  z-index: 1000;
+  transition: top 0.3s;
+}
+
+.skip-to-content:focus {
+  top: 6px;
+}
+
+/* Focus indicator styles */
+*:focus {
+  outline: 2px solid var(--robotic-secondary);
+  outline-offset: 2px;
+}
+
+/* Enhanced content sections */
+.content-section {
+  padding: 3rem 0;
+  background: linear-gradient(135deg, var(--ifm-background-color) 0%, var(--ifm-background-surface-color) 100%);
+  margin: 2rem 0;
+  border-radius: 16px;
+}
+
+/* Feature cards */
+.feature-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 1.5rem;
+  text-align: center;
+  transition: transform 0.3s ease;
+  background: var(--ifm-card-background-color);
+  border: 1px solid var(--ifm-card-border-color);
+  border-radius: var(--ifm-global-radius);
+  box-shadow: var(--ifm-global-shadow);
+}
+
+.feature-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 10px 25px 0 rgba(0, 119, 255, 0.2);
+  border-color: var(--robotic-secondary);
+}
+
+.feature-card-icon {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+  color: var(--robotic-secondary);
+}
+
+.feature-card-title {
+  font-size: 1.4rem;
+  margin-bottom: 1rem;
+  color: var(--robotic-primary);
+}
+
+.feature-card-description {
+  flex-grow: 1;
+  color: var(--robotic-text-secondary);
+}
+
+/* Announcement bar customization */
+.announcementBar_node_modules-\@docusaurus-theme-classic-lib-theme-AnnouncementBar-styles-module {
+  background: linear-gradient(135deg, #0f0f1a 0%, #16213e 100%) !important;
+  border-bottom: 1px solid var(--robotic-primary);
+}
+
+/* Code block enhancements */
+.code-block-line-number {
+  display: inline-block;
+  width: 2rem;
+  margin-right: 1rem;
+  text-align: right;
+  color: #999;
+  user-select: none;
+}
+
+/* Progress indicators for learning modules */
+.progress-container {
+  width: 100%;
+  background-color: #e0e0e0;
+  border-radius: 10px;
+  margin: 1rem 0;
+  overflow: hidden;
+}
+
+.progress-bar {
+  height: 20px;
+  background: linear-gradient(90deg, var(--robotic-primary), var(--robotic-secondary));
+  border-radius: 10px;
+  transition: width 0.3s ease;
+}
+
+/* Breadcrumb navigation */
+.breadcrumb-container {
+  padding: 0.5rem 0;
+  margin-bottom: 1rem;
+  border-bottom: 1px solid var(--ifm-color-emphasis-300);
+}
+
+.breadcrumb-item {
+  display: inline-block;
+  margin-right: 0.5rem;
+  font-size: 0.9rem;
+}
+
+.breadcrumb-item:not(:last-child)::after {
+  content: '>';
+  margin-left: 0.5rem;
+  color: var(--robotic-secondary);
+}
+
+/* Interactive elements */
+.interactive-element {
+  padding: 1rem;
+  border: 2px dashed var(--robotic-secondary);
+  border-radius: 8px;
+  margin: 1rem 0;
+  background-color: rgba(0, 212, 255, 0.05);
+}
+
+/* Hover animations for links */
+.docusaurus-highlight-code-line {
+  background-color: rgba(0, 0, 0, 0.1);
+  display: block;
+  margin: 0 calc(-1 * var(--ifm-pre-padding));
+  padding: 0 var(--ifm-pre-padding);
+  border-left: 3px solid var(--robotic-primary);
+}
+
+html[data-theme='dark'] .docusaurus-highlight-code-line {
+  background-color: rgba(0, 0, 0, 0.3);
+}

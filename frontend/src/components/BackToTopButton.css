@@ -1,0 +1,32 @@
+.back-to-top-container {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 1000;
+}
+
+.back-to-top-button {
+  background: linear-gradient(135deg, #0077ff, #00d4ff);
+  border: none;
+  border-radius: 50%;
+  width: 50px;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(0, 119, 255, 0.4);
+  transition: all 0.3s ease;
+  color: white;
+}
+
+.back-to-top-button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 20px rgba(0, 119, 255, 0.6);
+  background: linear-gradient(135deg, #00d4ff, #0077ff);
+}
+
+.back-to-top-button:focus {
+  outline: 2px solid #00d4ff;
+  outline-offset: 2px;
+}

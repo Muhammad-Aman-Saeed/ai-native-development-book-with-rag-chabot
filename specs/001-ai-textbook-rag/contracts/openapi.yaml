@@ -1,0 +1,192 @@
+# OpenAPI Specification: AI-native Textbook Backend API
+
+**Version**: 1.0.0
+**Title**: AI-native Textbook on Physical AI & Humanoid Robotics API
+**Description**: Backend API for the AI-native textbook with embedded RAG chatbot
+
+## Base Path
+`/api/v1`
+
+## Content Endpoints
+
+### GET /content/modules
+Retrieve all available course modules
+
+**Response**:
+- 200: OK
+  - Content-Type: application/json
+  - Body: Array of module objects
+    ```json
+    [
+      {
+        "id": "module-1",
+        "name": "Module 1: The Robotic Nervous System (ROS 2)",
+        "description": "Introduction to ROS 2 concepts and architecture",
+        "order": 1,
+        "status": "published"
+      }
+    ]
+    ```
+
+### GET /content/{module_id}/pages
+Retrieve all pages within a specific module
+
+**Path Parameters**:
+- `module_id`: ID of the module (e.g., "module-1")
+
+**Response**:
+- 200: OK
+  - Content-Type: application/json
+  - Body: Array of page objects
+    ```json
+    [
+      {
+        "id": "module-1-intro",
+        "title": "Introduction to ROS 2",
+        "url": "/docs/module-1/intro",
+        "content_type": "chapter"
+      }
+    ]
+    ```
+
+### GET /content/search
+Search for content across all modules
+
+**Query Parameters**:
+- `q`: Search query string
+- `limit`: Maximum number of results (default: 10, max: 50)
+
+**Response**:
+- 200: OK
+  - Content-Type: application/json
+  - Body: Search results
+    ```json
+    {
+      "results": [
+        {
+          "id": "content-id",
+          "title": "Page Title",
+          "url": "/docs/module-1/page",
+          "excerpt": "Matching content excerpt...",
+          "module": "Module 1: The Robotic Nervous System (ROS 2)"
+        }
+      ],
+      "total": 1
+    }
+    ```
+
+## Chat Endpoints
+
+### POST /chat/query
+Submit a query to the RAG chatbot
+
+**Request Body**:
+```json
+{
+  "query": "What is the main concept of ROS 2?",
+  "session_id": "session-123",
+  "selected_text": "ROS 2 is a set of software libraries and tools that help you build robot applications."
+}
+```
+
+**Response**:
+- 200: OK
+  - Content-Type: application/json
+  - Body: Chat response
+    ```json
+    {
+      "id": "response-123",
+      "query": "What is the main concept of ROS 2?",
+      "response": "ROS 2 (Robot Operating System 2) is a set of software libraries and tools that help you build robot applications...",
+      "sources": [
+        {
+          "id": "content-1",
+          "title": "Introduction to ROS 2",
+          "url": "/docs/module-1/intro"
+        }
+      ],
+      "confidence": 0.92
+    }
+    ```
+
+### GET /chat/session/{session_id}/history
+Retrieve chat history for a session
+
+**Path Parameters**:
+- `session_id`: ID of the chat session
+
+**Response**:
+- 200: OK
+  - Content-Type: application/json
+  - Body: Chat history
+    ```json
+    {
+      "session_id": "session-123",
+      "history": [
+        {
+          "id": "query-1",
+          "query": "What is ROS 2?",
+          "response": "ROS 2 is a set of software libraries...",
+          "timestamp": "2025-12-25T10:00:00Z"
+        }
+      ]
+    }
+    ```
+
+## Health Endpoints
+
+### GET /health
+Check the health status of the API
+
+**Response**:
+- 200: OK
+  - Content-Type: application/json
+  - Body: Health status
+    ```json
+    {
+      "status": "healthy",
+      "timestamp": "2025-12-25T10:00:00Z",
+      "version": "1.0.0"
+    }
+    ```
+
+## Error Responses
+
+All endpoints may return the following error responses:
+
+- 400: Bad Request
+  - Content-Type: application/json
+  - Body: Error details
+    ```json
+    {
+      "error": {
+        "code": "INVALID_INPUT",
+        "message": "Request validation failed",
+        "details": "Field 'query' is required"
+      }
+    }
+    ```
+
+- 404: Not Found
+  - Content-Type: application/json
+  - Body: Error details
+    ```json
+    {
+      "error": {
+        "code": "RESOURCE_NOT_FOUND",
+        "message": "The requested resource was not found"
+      }
+    }
+    ```
+
+- 500: Internal Server Error
+  - Content-Type: application/json
+  - Body: Error details
+    ```json
+    {
+      "error": {
+        "code": "INTERNAL_ERROR",
+        "message": "An internal server error occurred"
+      }
+    }
+    ```

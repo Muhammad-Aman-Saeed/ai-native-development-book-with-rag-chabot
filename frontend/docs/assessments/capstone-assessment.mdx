@@ -1,0 +1,284 @@
+---
+sidebar_position: 3
+title: Capstone Assessment
+---
+
+# Capstone Assessment: Physical AI & Humanoid Robotics
+
+## Overview
+
+The capstone assessment evaluates students' comprehensive understanding of Physical AI and Humanoid Robotics concepts through practical implementation and demonstration of a complete Vision-Language-Action (VLA) system. This assessment integrates all modules covered in the course and requires students to demonstrate proficiency in ROS 2, NVIDIA Isaac™, perception systems, planning algorithms, and control mechanisms.
+
+## Assessment Objectives
+
+### Primary Goals
+1. **Integration**: Demonstrate the ability to integrate vision, language, and action systems
+2. **Implementation**: Implement a complete VLA system on a humanoid robot platform
+3. **Problem-Solving**: Apply learned concepts to solve complex robotics challenges
+4. **Evaluation**: Assess system performance and identify areas for improvement
+
+### Learning Outcomes Assessment
+Students will demonstrate proficiency in:
+- ROS 2 and NVIDIA Isaac™ integration
+- Vision system implementation and optimization
+- Language understanding and grounding
+- Action planning and execution
+- System-level debugging and optimization
+
+## Assessment Structure
+
+### Phase 1: System Design and Architecture (20% of total grade)
+Students must submit a comprehensive system design document that includes:
+
+1. **System Architecture**
+   - Component diagrams showing vision, language, and action modules
+   - Data flow between components
+   - Hardware and software requirements
+   - Communication protocols
+
+2. **Technical Specifications**
+   - Vision system requirements and interfaces
+   - Language understanding capabilities
+   - Action planning and execution specifications
+   - Integration points and APIs
+
+3. **Implementation Plan**
+   - Development timeline
+   - Resource allocation
+   - Risk mitigation strategies
+   - Testing and validation approach
+
+### Phase 2: Component Implementation (30% of total grade)
+Students must implement and demonstrate the following components:
+
+1. **Vision System**
+   - Real-time object detection and recognition
+   - Spatial relationship understanding
+   - Integration with ROS/ROS2
+   - Performance optimization
+
+2. **Language Understanding System**
+   - Natural language command processing
+   - Visual grounding capabilities
+   - Intent recognition and parsing
+   - Integration with ROS/ROS2
+
+3. **Action Planning System**
+   - Task decomposition and planning
+   - Motion planning for navigation and manipulation
+   - Execution monitoring and error handling
+   - Integration with ROS/ROS2
+
+### Phase 3: System Integration (30% of total grade)
+Students must integrate all components into a cohesive VLA system:
+
+1. **Integration Framework**
+   - Message passing between components
+   - State management
+   - Error handling and recovery
+   - Performance optimization
+
+2. **System Testing**
+   - Unit testing for individual components
+   - Integration testing for the complete system
+   - Performance evaluation
+   - Robustness testing
+
+3. **Human-Robot Interaction**
+   - Natural language command execution
+   - Visual context understanding
+   - Action execution and monitoring
+   - User feedback mechanisms
+
+### Phase 4: Capstone Demonstration (20% of total grade)
+Students must demonstrate their complete VLA system:
+
+1. **Demonstration Scenarios**
+   - Basic navigation tasks
+   - Simple manipulation tasks
+   - Complex multi-step tasks
+   - Error recovery scenarios
+
+2. **Performance Evaluation**
+   - Task success rate
+   - Response time
+   - Accuracy of command understanding
+   - User satisfaction metrics
+
+3. **Technical Presentation**
+   - System architecture overview
+   - Technical challenges and solutions
+   - Performance analysis
+   - Future improvements
+
+## Assessment Criteria
+
+### Technical Implementation (50%)
+- **Code Quality (15%)**: Clean, well-documented, and maintainable code
+- **System Design (15%)**: Proper architecture and component integration
+- **Functionality (20%)**: System works as intended with minimal errors
+
+### Performance and Evaluation (30%)
+- **Task Success Rate (10%)**: Percentage of tasks completed successfully
+- **Response Time (10%)**: System responds within acceptable time limits
+- **Accuracy (10%)**: System correctly interprets commands and executes actions
+
+### Presentation and Documentation (20%)
+- **Technical Documentation (10%)**: Clear and comprehensive documentation
+- **Demonstration Quality (10%)**: Effective presentation of system capabilities
+
+## Demonstration Scenarios
+
+### Basic Navigation Scenario
+1. **Command**: "Go to the kitchen"
+2. **Expected Behavior**: Robot navigates to the kitchen area
+3. **Evaluation Criteria**: 
+   - Path planning efficiency
+   - Obstacle avoidance
+   - Navigation accuracy
+
+### Simple Manipulation Scenario
+1. **Command**: "Pick up the red cup"
+2. **Expected Behavior**: Robot identifies the red cup, navigates to it, and grasps it
+3. **Evaluation Criteria**:
+   - Object detection accuracy
+   - Grasping success rate
+   - Motion planning quality
+
+### Complex Multi-Step Scenario
+1. **Command**: "Go to the table, pick up the book, and place it on the shelf"
+2. **Expected Behavior**: Robot executes a sequence of navigation, manipulation, and placement actions
+3. **Evaluation Criteria**:
+   - Task decomposition accuracy
+   - Execution sequence correctness
+   - Error recovery capabilities
+
+### Error Recovery Scenario
+1. **Induced Error**: Object moved during execution
+2. **Expected Behavior**: Robot detects error and replans
+3. **Evaluation Criteria**:
+   - Error detection speed
+   - Replanning effectiveness
+   - Task completion after recovery
+
+## Evaluation Rubric
+
+### Excellent (A: 90-100%)
+- System demonstrates exceptional technical implementation
+- All components function with high reliability
+- Innovative solutions to technical challenges
+- Comprehensive documentation and clear presentation
+- Task success rate &gt;90%
+- Response time &lt;3 seconds
+- Accurate command interpretation &gt;95%
+
+### Proficient (B: 80-89%)
+- System demonstrates solid technical implementation
+- Most components function reliably
+- Good solutions to technical challenges
+- Adequate documentation and presentation
+- Task success rate 80-90%
+- Response time 3-5 seconds
+- Accurate command interpretation 85-95%
+
+### Developing (C: 70-79%)
+- System demonstrates basic technical implementation
+- Core components function with some issues
+- Adequate solutions to technical challenges
+- Basic documentation and presentation
+- Task success rate 70-80%
+- Response time 5-7 seconds
+- Accurate command interpretation 75-85%
+
+### Beginning (D: 60-69%)
+- System demonstrates minimal technical implementation
+- Core components have significant issues
+- Basic solutions to technical challenges
+- Minimal documentation and presentation
+- Task success rate 60-70%
+- Response time &lt;7 seconds
+- Accurate command interpretation &lt;75%
+
+## Technical Requirements
+
+### Hardware Requirements
+- NVIDIA Jetson AGX Orin or equivalent for edge AI
+- ROS-compatible humanoid robot platform
+- RGB-D camera for perception
+- Manipulator arms for manipulation tasks
+
+### Software Requirements
+- ROS 2 Humble Hawksbill or newer
+- NVIDIA Isaac™ ROS packages
+- Python 3.10+ and required libraries
+- Docker for environment consistency
+
+### Performance Requirements
+- Real-time processing (30+ FPS for vision)
+- Response time &lt;5 seconds for command processing
+- Task success rate >80%
+- System uptime >95% during demonstration
+
+## Submission Requirements
+
+### Required Deliverables
+1. **Source Code**: Complete, well-documented source code
+2. **Technical Documentation**: System architecture and implementation details
+3. **Video Demonstration**: 10-minute video showing system capabilities
+4. **Final Report**: Comprehensive report on system design, implementation, and evaluation
+5. **Presentation Slides**: Slides for technical presentation
+
+### Submission Format
+- Code repository with proper version control
+- PDF documentation with embedded images and diagrams
+- Video in MP4 format (1080p, 30fps)
+- Report in PDF format with proper citations
+- Presentation in PDF or PowerPoint format
+
+## Timeline
+
+### Week 1-2: System Design
+- Complete system architecture document
+- Finalize technical specifications
+- Plan implementation approach
+
+### Week 3-6: Component Implementation
+- Implement vision system
+- Implement language understanding
+- Implement action planning
+- Test individual components
+
+### Week 7-9: System Integration
+- Integrate all components
+- Test integrated system
+- Debug integration issues
+- Optimize performance
+
+### Week 10-12: Testing and Demonstration
+- Conduct comprehensive testing
+- Prepare demonstration scenarios
+- Create video demonstration
+- Write final report
+- Prepare presentation
+
+## Resources and Support
+
+### Technical Resources
+- ROS 2 documentation and tutorials
+- NVIDIA Isaac™ documentation and examples
+- Course materials and lecture notes
+- Sample code and implementation examples
+
+### Support Channels
+- Weekly office hours with instructors
+- Peer collaboration and code reviews
+- Technical support for hardware platforms
+- Online forums and discussion boards
+
+## Academic Integrity
+
+All work must be original and properly cited. Students may collaborate on high-level design concepts but must implement code independently. Any external resources or code samples must be properly attributed.
+
+## Conclusion
+
+The capstone assessment provides students with an opportunity to demonstrate their comprehensive understanding of Physical AI and Humanoid Robotics concepts through practical implementation. Success in this assessment requires integration of knowledge from all course modules and the ability to solve complex, real-world robotics challenges. Students should focus on creating a robust, efficient, and user-friendly system that demonstrates the power of VLA approaches in robotics.
