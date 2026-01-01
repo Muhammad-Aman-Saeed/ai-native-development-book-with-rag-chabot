@@ -23,6 +23,9 @@ class Settings(BaseSettings):
     backend_host: str = "0.0.0.0"
     backend_port: int = 8000
 
+    # Frontend Configuration
+    frontend_url: str = "*"
+
     # Application Configuration
     app_name: str = "AI Textbook RAG Backend"
     app_version: str = "0.1.0"
