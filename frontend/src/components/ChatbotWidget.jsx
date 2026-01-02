@@ -10,36 +10,36 @@ const ChatbotWidget = () => {
   const [selectedText, setSelectedText] = useState('');
   const messagesEndRef = useRef(null);
 
-  // **Use environment variable for backend API**
+  // Backend API (from Vercel env)
   const API = process.env.NEXT_PUBLIC_API_URL;
 
-  // Initialize session ID on component mount
+  // Create / load session id
   useEffect(() => {
-    let currentSessionId = localStorage.getItem('chatbotSessionId');
-    if (!currentSessionId) {
-      currentSessionId = 'session_' + Date.now() + '_' + Math.random().toString(36).substr(2, 9);
-      localStorage.setItem('chatbotSessionId', currentSessionId);
+    let sid = localStorage.getItem('chatbotSessionId');
+    if (!sid) {
+      sid = `session_${Date.now()}_${Math.random().toString(36).slice(2)}`;
+      localStorage.setItem('chatbotSessionId', sid);
     }
-    setSessionId(currentSessionId);
+    setSessionId(sid);
   }, []);
 
-  // Scroll to bottom of messages
+  // Auto scroll
   useEffect(() => {
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
   }, [messages]);
 
-  // Handle text selection
+  // Text selection support
   useEffect(() => {
     const handleSelection = () => {
-      const selectedText = window.getSelection().toString().trim();
-      if (selectedText) setSelectedText(selectedText);
+      const text = window.getSelection().toString().trim();
+      if (text) setSelectedText(text);
     };
-
     document.addEventListener('mouseup', handleSelection);
     return () => document.removeEventListener('mouseup', handleSelection);
   }, []);
 
   const toggleChat = () => setIsOpen(!isOpen);
+  const clearChat = () => setMessages([]);
 
   const sendMessage = async (e) => {
     e.preventDefault();
@@ -47,49 +47,53 @@ const ChatbotWidget = () => {
 
     const userMessage = {
       id: Date.now(),
-      text: inputValue,
       sender: 'user',
+      text: inputValue,
       timestamp: new Date()
     };
+
     setMessages(prev => [...prev, userMessage]);
     setInputValue('');
     setIsLoading(true);
 
     try {
-      const requestBody = { query: inputValue, session_id: sessionId };
+      const payload = {
+        query: inputValue,
+        session_id: sessionId
+      };
+
       if (selectedText) {
-        requestBody.selected_text = selectedText;
+        payload.selected_text = selectedText;
         setSelectedText('');
       }
 
-      // **Use API from environment variable**
-      const response = await fetch(`${API}/chat/query`, {
+      const res = await fetch(`${API}/chat/query`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(requestBody)
+        body: JSON.stringify(payload)
       });
 
-      if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
+      if (!res.ok) {
+        throw new Error(`Server error: ${res.status}`);
+      }
 
-      const data = await response.json();
+      const data = await res.json();
+
       const botMessage = {
         id: data.id || Date.now(),
-        text: data.response || data.response_text || "I couldn't generate a response.",
         sender: 'bot',
+        text: data.response || data.response_text || 'No response generated.',
         sources: data.sources || [],
-        confidence: data.confidence,
+        confidence: data.confidence || null,
         timestamp: new Date()
       };
+
       setMessages(prev => [...prev, botMessage]);
-    } catch (error) {
-      console.error('Error sending message:', error);
-      const errorMessageText = error.message.includes('fetch')
-        ? `Unable to connect to the server. Please check if the backend is running at ${API}.`
-        : 'Server or request error. Please try again.';
+    } catch (err) {
       const errorMessage = {
         id: Date.now(),
-        text: errorMessageText,
         sender: 'bot',
+        text: `Unable to connect to backend at ${API}`,
         isError: true,
         timestamp: new Date()
       };
@@ -99,8 +103,6 @@ const ChatbotWidget = () => {
     }
   };
 
-  const clearChat = () => setMessages([]);
-
   return (
     <div className="chatbot-widget">
       {isOpen ? (
@@ -108,25 +110,75 @@ const ChatbotWidget = () => {
           <div className="chatbot-header">
             <div className="chatbot-title">AI Textbook Assistant</div>
             <div className="chatbot-controls">
-              <button onClick={clearChat} className="clear-btn" title="Clear chat">✕</button>
-              <button onClick={toggleChat} className="close-btn" title="Close chat">−</button>
+              <button onClick={clearChat} title="Clear">✕</button>
+              <button onClick={toggleChat} title="Close">−</button>
             </div>
           </div>
 
           <div className="chatbot-messages">
             {messages.length === 0 ? (
               <div className="welcome-message">
-                <p>Hello! I'm your AI assistant for the Physical AI & Humanoid Robotics textbook.</p>
-                <p>Ask me any questions about the content, or select text on the page and ask about it!</p>
+                <p>Hello! 👋</p>
+                <p>Ask questions about the AI-native textbook or select text and ask.</p>
               </div>
             ) : (
-              messages.map((message) => (
-                <div key={message.id} className={`message ${message.sender === 'user' ? 'user-message' : 'bot-message'}`}>
+              messages.map(msg => (
+                <div
+                  key={msg.id}
+                  className={`message ${msg.sender === 'user' ? 'user-message' : 'bot-message'}`}
+                >
                   <div className="message-content">
-                    {message.isError ? <span className="error-message">{message.text}</span> : <span>{message.text}</span>}
-                    {message.sources && message.sources.length > 0 && (
+                    {msg.isError ? (
+                      <span className="error-message">{msg.text}</span>
+                    ) : (
+                      <span>{msg.text}</span>
+                    )}
+
+                    {msg.sources && msg.sources.length > 0 && (
                       <div className="sources">
                         <strong>Sources:</strong>
                         <ul>
-                          {message.sources.map((source, index) => (
-                            <li key={index}><a href={source.url} target="_blank" rel="noopener noreferrer">{source.title}</a></li>
+                          {msg.sources.map((src, i) => (
+                            <li key={i}>
+                              <a
+                                href={src.url}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                              >
+                                {src.title || src.url}
+                              </a>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    )}
+                  </div>
+                </div>
+              ))
+            )}
+            <div ref={messagesEndRef} />
+          </div>
+
+          <form className="chatbot-input" onSubmit={sendMessage}>
+            <input
+              type="text"
+              placeholder="Ask a question..."
+              value={inputValue}
+              onChange={(e) => setInputValue(e.target.value)}
+              disabled={isLoading}
+            />
+            <button type="submit" disabled={isLoading}>
+              {isLoading ? '...' : 'Send'}
+            </button>
+          </form>
+        </div>
+      ) : (
+        <button className="chatbot-toggle" onClick={toggleChat}>
+          💬
+        </button>
+      )}
+    </div>
+  );
+};
+
+export default ChatbotWidget;
