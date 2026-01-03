@@ -14,14 +14,14 @@ const config = {
   favicon: 'img/logo.svg',
 
   // Set the production url of your site here
-  url: 'https://your-docusaurus-site.example.com',
+  url: 'http://localhost:3000',
   // Set the /<baseUrl>/ pathname under which your site is served
   // For GitHub Pages: https://<USERNAME>.github.io/<REPO>/
   baseUrl: '/',
 
   // GitHub pages deployment config.
-  organizationName: 'facebook',
-  projectName: 'docusaurus',
+  organizationName: 'governorit',
+  projectName: 'hackathon_1',
 
   onBrokenLinks: 'throw',
   onBrokenMarkdownLinks: 'warn',
@@ -76,7 +76,7 @@ const config = {
       announcementBar: {
         id: 'support_us',
         content:
-          '⭐ If you like this AI-native textbook, give it a star on <a target="_blank" rel="noopener noreferrer" href="https://github.com/your-username/your-repo-name">GitHub</a>!',
+          '⭐ If you like this AI-native textbook, give it a star on <a target="_blank" rel="noopener noreferrer" href="https://github.com/governorit/hackathon_1">GitHub</a>!',
         backgroundColor: '#0f0f1a',
         textColor: '#00d4ff',
         isCloseable: true,
@@ -115,7 +115,7 @@ const config = {
             position: 'right',
           },
           {
-            href: 'https://github.com/your-username/your-repo-name',  // Update this to your actual repository
+            href: 'https://github.com/governorit/hackathon_1',
             label: 'GitHub',
             position: 'right',
           },
@@ -139,6 +139,14 @@ const config = {
                 label: 'Module 2: Digital Twin',
                 to: '/module2/digital-twin-intro',
               },
+              {
+                label: 'Module 3: AI-Robot Brain',
+                to: '/module3/ai-robot-brain-intro',
+              },
+              {
+                label: 'Module 4: VLA + Capstone',
+                to: '/module4/capstone-project',
+              },
             ],
           },
           {
@@ -155,19 +163,15 @@ const config = {
             ],
           },
           {
-            title: 'More',
+            title: 'Community',
             items: [
               {
                 label: 'GitHub',
-                href: 'https://github.com/your-username/your-repo-name',
+                href: 'https://github.com/governorit/hackathon_1',
               },
               {
-                label: 'Stack Overflow',
-                href: 'https://stackoverflow.com/questions/tagged/docusaurus',
-              },
-              {
-                label: 'Discord',
-                href: 'https://discordapp.com/invite/docusaurus',
+                label: 'Issues',
+                href: 'https://github.com/governorit/hackathon_1/issues',
               },
             ],
           },

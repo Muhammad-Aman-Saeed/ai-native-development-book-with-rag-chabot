@@ -2,9 +2,7 @@
 
 ## Overview
 
-This document provides instructions for deploying the AI-native textbook with RAG chatbot. The application consists of two main components:
-- **Frontend**: Docusaurus-based textbook content, deployed as static files
-- **Backend**: FastAPI application for RAG functionality, deployed as a service
+This document provides instructions for deploying the AI-native textbook with RAG chatbot to multiple platforms: Vercel (frontend), GitHub Pages (frontend alternative), and Hugging Face Spaces (backend).
 
 ## Prerequisites
 
@@ -42,7 +40,68 @@ BACKEND_PORT=8000
 
 ## Deployment Options
 
-### Option 1: Containerized Deployment (Docker)
+### Option 1: Deploy Frontend to Vercel
+
+1. Install Vercel CLI:
+```bash
+npm install -g vercel
+```
+
+2. Navigate to the frontend directory:
+```bash
+cd frontend
+```
+
+3. Deploy to Vercel:
+```bash
+vercel --prod
+```
+
+4. During setup, you may need to specify:
+   - Project name: `ai-textbook-frontend`
+   - Framework: `Docusaurus`
+   - Build command: `npm run build`
+   - Output directory: `build`
+
+5. Set environment variables in Vercel dashboard:
+   - `NEXT_PUBLIC_API_URL`: Your backend API URL (e.g., https://your-backend.hf.space/api/v1)
+
+### Option 2: Deploy Frontend to GitHub Pages
+
+1. Build the site:
+```bash
+cd frontend
+npm run build
+```
+
+2. Deploy using the deployment script:
+```bash
+./deploy/deploy.sh frontend-gh-pages
+```
+
+3. Or manually using gh-pages:
+```bash
+npx gh-pages -d build -r origin -b gh-pages
+```
+
+4. Ensure your GitHub repository settings have GitHub Pages enabled for the `gh-pages` branch.
+
+### Option 3: Deploy Backend to Hugging Face Spaces
+
+1. Create a Hugging Face account and Space
+2. Choose "Docker" SDK and "CPU" hardware
+3. Add your repository as a git submodule or copy the backend files
+4. Ensure your `space.yml` file is in the root directory
+5. Add your environment variables in the Space secrets:
+   - `QDRANT_URL`
+   - `QDRANT_API_KEY`
+   - `NEON_DATABASE_URL`
+   - `COHERE_API_KEY`
+   - `OPENAI_API_KEY`
+
+6. The backend will be available at: `https://your-username-hf-space.hf.space`
+
+### Option 4: Containerized Deployment (Docker)
 
 #### Backend Deployment
 
@@ -76,74 +135,6 @@ docker build -t ai-textbook-frontend .
 docker run -d -p 3000:3000 ai-textbook-frontend
 ```
 
-### Option 2: Platform-as-a-Service Deployment
-
-#### Deploying Frontend to GitHub Pages
-
-1. Build the site:
-```bash
-cd frontend
-npm run build
-```
-
-2. Deploy using the deployment script:
-```bash
-./deploy/deploy.sh frontend-gh-pages
-```
-
-#### Deploying Frontend to Vercel
-
-1. Install Vercel CLI:
-```bash
-npm install -g vercel
-```
-
-2. Deploy:
-```bash
-cd frontend
-vercel --prod
-```
-
-#### Deploying Backend to Cloud Providers
-
-The backend can be deployed to various cloud providers:
-
-- **Heroku**: Use the provided `Procfile`
-- **Render**: Use the Dockerfile or direct deployment
-- **Railway**: Import the project and configure environment variables
-- **AWS/GCP/Azure**: Containerize with Docker and deploy to container services
-
-### Option 3: Manual Deployment
-
-#### Backend
-
-1. Set up a virtual environment:
-```bash
-cd backend
-python -m venv venv
-source venv/bin/activate  # On Windows: venv\Scripts\activate
-```
-
-2. Install dependencies:
-```bash
-pip install -r requirements.txt
-```
-
-3. Run the application:
-```bash
-uvicorn main:app --host 0.0.0.0 --port 8000
-```
-
-#### Frontend
-
-1. Build the site:
-```bash
-cd frontend
-npm run build
-```
-
-2. Serve the `build/` directory with your preferred web server (Nginx, Apache, etc.)
-
 ## Content Ingestion
 
 After deploying the backend, you need to index your textbook content:
@@ -156,14 +147,6 @@ python -m scripts.ingest_content --source-path /path/to/textbook/mdx/files
 ```
 
 This will process the MDX files, chunk the content, generate embeddings, and store them in Qdrant.
-
-## Monitoring and Logging
-
-The application includes comprehensive logging and monitoring capabilities:
-
-- **Application logs**: Check `app.log` in the backend directory
-- **Performance metrics**: Monitor response times and error rates
-- **Health checks**: Use the `/health` endpoint to verify service status
 
 ## Configuration for Production
 

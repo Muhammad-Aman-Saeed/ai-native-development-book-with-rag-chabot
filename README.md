@@ -1,166 +1,160 @@
 # AI-native Textbook: Physical AI & Humanoid Robotics
 
-An interactive textbook with embedded RAG (Retrieval-Augmented Generation) chatbot for learning Physical AI & Humanoid Robotics.
+This is a full-stack application with an AI-powered textbook frontend and a RAG (Retrieval Augmented Generation) backend.
 
-## Overview
+## Project Structure
 
-This project delivers a complete, high-quality, AI-native technical textbook focused on Physical AI & Humanoid Robotics. It features:
-
-- Complete coverage of all modules: The Robotic Nervous System (ROS 2), The Digital Twin (Gazebo & Unity), The AI-Robot Brain (NVIDIA Isaac™), Vision-Language-Action (VLA) + Capstone
-- Beautiful, professional Docusaurus site with premium futuristic robotic theme (cyan-blue accents, dark/light mode)
-- Fully functional embedded RAG chatbot that answers questions using only the textbook content
-- Hands-on, practical learning with code examples, diagrams, and simulations
-
-## Tech Stack
-
-- **Frontend**: Docusaurus (v3.x) for textbook content
-- **Backend**: FastAPI for RAG functionality
-- **Vector Store**: Qdrant Cloud for embeddings
-- **Database**: Neon Serverless Postgres for metadata
-- **Embeddings**: Cohere API
-- **Deployment**: GitHub Pages/Vercel for frontend, cloud provider for backend
+- `frontend/` - Docusaurus-based frontend with AI chatbot widget
+- `backend/` - FastAPI backend with RAG capabilities
+- `deploy/` - Deployment scripts
 
 ## Prerequisites
 
-- Node.js (v18 or higher)
-- Python (v3.11 or higher)
-- pip package manager
-- Git
+- Node.js 18+ 
+- Python 3.11+
+- Docker and Docker Compose
+- API keys for embedding services (Cohere or OpenAI)
 
-## Setup
+## Quick Start with Docker Compose
 
-### 1. Clone the Repository
+The easiest way to run the application is using Docker Compose:
 
-```bash
-git clone [repository-url]
-cd [repository-name]
-```
+1. Copy the example environment file:
+   ```bash
+   cp .env.example .env
+   ```
 
-### 2. Set Up Environment Variables
+2. Update the `.env` file with your configuration and API keys
 
-Create a `.env` file in the project root with the required variables (see `.env` for template).
+3. Start the services:
+   ```bash
+   docker-compose up --build
+   ```
 
-### 3. Set Up Backend (FastAPI)
+The frontend will be available at `http://localhost:3000` and the backend API at `http://localhost:8000`.
+
+## Manual Setup
+
+### Backend Setup
 
 1. Navigate to the backend directory:
-```bash
-cd backend
-```
+   ```bash
+   cd backend
+   ```
 
-2. Create a virtual environment:
-```bash
-python -m venv venv
-source venv/bin/activate  # On Windows: venv\Scripts\activate
-```
+2. Create and activate a virtual environment:
+   ```bash
+   python -m venv venv
+   source venv/bin/activate  # On Windows: venv\Scripts\activate
+   ```
 
 3. Install dependencies:
-```bash
-pip install -r requirements.txt
-```
+   ```bash
+   pip install -r requirements.txt
+   ```
 
-4. Start the backend server:
-```bash
-uvicorn main:app --reload --host 0.0.0.0 --port 8000
-```
+4. Set up environment variables:
+   ```bash
+   cp .env.example .env
+   # Edit .env with your configuration
+   ```
 
-The backend API will be available at `http://localhost:8000`.
+5. Start the backend:
+   ```bash
+   python main.py
+   ```
 
-### 4. Set Up Frontend (Docusaurus)
+### Frontend Setup
 
 1. Navigate to the frontend directory:
-```bash
-cd frontend
-```
+   ```bash
+   cd frontend
+   ```
 
 2. Install dependencies:
-```bash
-npm install
-```
+   ```bash
+   npm install
+   ```
 
-3. Start the development server:
-```bash
-npm run start
-```
+3. Set up environment variables:
+   ```bash
+   cp .env.example .env
+   # Edit .env with your configuration
+   ```
 
-The frontend will be available at `http://localhost:3000`.
-
-## Content Ingestion
-
-To index textbook content for the RAG chatbot:
-
-1. Ensure the backend server is running
-2. Run the content ingestion script:
-```bash
-cd backend
-python -m scripts.ingest_content --source-path /path/to/textbook/mdx/files
-```
-
-This will process the MDX files, chunk the content, generate embeddings, and store them in Qdrant.
-
-## Running Tests
-
-### Backend Tests
-```bash
-cd backend
-python -m pytest tests/
-```
-
-### Frontend Tests
-```bash
-cd frontend
-npm run test
-```
-
-## Building for Production
-
-### Backend
-```bash
-# The backend is designed to run as a service
-# Use a process manager or containerization for production
-```
-
-### Frontend
-```bash
-npm run build
-```
+4. Start the development server:
+   ```bash
+   npm start
+   ```
 
 ## Deployment
 
-### Frontend Deployment
-The Docusaurus site can be deployed to:
-- GitHub Pages
-- Vercel
-- Netlify
-- Any static hosting service
+### Using the Deployment Script
 
-### Backend Deployment
-The FastAPI backend can be deployed to:
-- Heroku
-- Render
-- Railway
-- AWS, GCP, or Azure
-- Containerized with Docker
+Run the deployment script from the project root:
+
+```bash
+# For local Docker Compose deployment
+./deploy/deploy.sh docker-compose
+
+# For production deployment
+./deploy/deploy.sh production
+```
+
+### Manual Deployment
+
+For production deployment, you can use the provided docker-compose.prod.yml file:
+
+```bash
+docker-compose -f docker-compose.prod.yml up --build -d
+```
+
+## Environment Variables
+
+### Backend (.env)
+
+- `QDRANT_URL` - URL for Qdrant vector database
+- `QDRANT_API_KEY` - API key for Qdrant
+- `QDRANT_COLLECTION_NAME` - Name of the collection to use
+- `NEON_DATABASE_URL` - Database connection string
+- `COHERE_API_KEY` - Cohere API key for embeddings
+- `OPENAI_API_KEY` - OpenAI API key for embeddings
+- `FRONTEND_URL` - URL of the frontend for CORS
+- `DEBUG` - Enable debug mode (true/false)
+
+### Frontend (.env)
+
+- `REACT_APP_API_URL` - URL of the backend API
+
+## API Endpoints
+
+The backend provides the following key endpoints:
+
+- `GET /` - Health check
+- `POST /api/v1/chat/query` - Chat with the RAG bot
+- `GET /api/v1/chat/session/{session_id}/history` - Get chat history
+- `GET /api/v1/health/status` - Health status
+- `GET /api/v1/content/search` - Search content
+
+## Architecture
+
+- **Frontend**: Docusaurus-based static site with React components
+- **Backend**: FastAPI application with PostgreSQL and Qdrant integration
+- **RAG System**: Uses embeddings to provide contextual responses
+- **Deployment**: Docker Compose for containerization
 
 ## Troubleshooting
 
-### Common Issues
+If you encounter issues:
 
-1. **Backend not connecting to Qdrant**:
-   - Verify `QDRANT_URL` and `QDRANT_API_KEY` are correct
-   - Check that your Qdrant cluster is accessible from your network
-
-2. **Slow chatbot responses**:
-   - Check that content has been properly indexed
-   - Verify your Cohere API keys are valid and not rate-limited
-
-3. **Frontend not connecting to backend**:
-   - Ensure the backend server is running
-   - Check CORS settings in the backend configuration
+1. Make sure all environment variables are properly set
+2. Check that the backend is running before starting the frontend
+3. Verify that the API keys are valid and have the necessary permissions
+4. Check the logs in Docker Compose: `docker-compose logs -f`
 
 ## Contributing
 
-We welcome contributions! Please see our [Contributing Guide](CONTRIBUTING.md) for more details.
-
-## License
-
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details."# ai-native-development-book-with-rag-chabot" 
+1. Fork the repository
+2. Create a feature branch
+3. Make your changes
+4. Submit a pull request"# ai-development-textbook" 

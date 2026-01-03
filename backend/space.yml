@@ -1,0 +1,9 @@
+title: AI Textbook RAG Backend
+emoji: 🤖
+color: blue
+sdk: docker
+python_version: "3.11"
+accelerator: cpu
+cpu: 2
+memory: 16GiB
+space_hardware: cpu-basic
